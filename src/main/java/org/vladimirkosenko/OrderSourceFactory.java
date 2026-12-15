@@ -1,3 +1,5 @@
+package org.vladimirkosenko;
+
 import java.nio.file.Path;
 
 public class OrderSourceFactory {
@@ -9,7 +11,10 @@ public class OrderSourceFactory {
             return new TxtOrderSourceAdapter();
         }
 
-        return new HashOrderSourceAdapter();
-      
+        if (!name.contains(".")) {
+            return new HashOrderSourceAdapter();
+        }
+
+        throw new IllegalArgumentException("Unsupported file format: " + name);
     }
 }
