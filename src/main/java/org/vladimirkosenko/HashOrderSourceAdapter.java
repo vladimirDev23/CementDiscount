@@ -1,1 +1,8 @@
-public class HashOrderSourceAdapter extends AbstractFileOrderSource {    @Override    protected String[] splitLine(String line) {        return line.split("#", -1);    }}
+public class HashOrderSourceAdapter extends AbstractFileOrderSource {
+
+    @Override
+    protected String[] splitLine(String line) {
+        return line.split("#", -1);
+      
+    }
+}
